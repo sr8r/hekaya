@@ -7,7 +7,7 @@ export function Footer() {
       <div className="relative flex flex-col items-center px-5 pb-16 pt-24 text-center md:px-12 md:pt-32">
         <HeroWave />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="حكاية" width={673} height={249} className="relative w-[min(78vw,420px)] mix-blend-multiply" />
+        <img src="/logo.png" alt="حكاية" width={664} height={253} className="relative w-[min(80vw,460px)]" />
         <p className="relative mt-10 font-display text-[clamp(2rem,6vw,4.5rem)] font-semibold leading-tight">
           حكاية <span className="text-accent">قبل أي حكاية</span>
         </p>
