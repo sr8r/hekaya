@@ -33,7 +33,7 @@ export default function Home() {
           <a href="#top" aria-label="حكاية" className="block">
             {/* white logo background melts into the paper with multiply */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="حكاية" width={664} height={253} className="h-14 w-auto" />
+            <img src="/logo.png" alt="حكاية" width={664} height={253} className="h-14 w-auto mix-blend-multiply" />
           </a>
           <a href="#try" className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition hover:bg-accent">جرّب بنفسك ←</a>
         </div>
