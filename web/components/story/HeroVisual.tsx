@@ -89,7 +89,7 @@ export function HeroLiveCard() {
       </div>
 
       {/* fields: one fixed slot per fact; only the content inside fades in and out */}
-      <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4">
+      <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4 pb-3">
         {FACTS.map((f) => {
           const on = n > f.at && n <= WORDS.length + 11;
           return (
