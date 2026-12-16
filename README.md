@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="web/public/logo.png" alt="حكاية — Hekaya" width="420" />
+<img src="assets/logo-with-bg.png" alt="حكاية — Hekaya" width="460" />
 
 ### حكاية قبل أي حكاية
 
@@ -93,6 +93,6 @@ bun run dev                  # http://localhost:3000
 
 <div align="center">
 
-صُنع بكل ♥ بواسطة [سرور](https://github.com/sr8r?tab=repositories&q=&type=public&language=&sort=)
+يتم الندم 😔
 
 </div>
