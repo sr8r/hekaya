@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* One light "paper" theme: dark: variants only apply under an explicit .dark class (never set). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-paper: #ece9e3;
+  --color-paper-2: #e3dfd7;
+  --color-card: #f7f5f1;
+  --color-ink: #1b1a18;
+  --color-muted: #77726a;
+  --color-line: #cfc9bf;
+  --color-accent: #ff4f12;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+::selection { background: #ffd2bf; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* voice bars (hero) */
+@keyframes hero-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.hero-bar { animation: hero-bar 1.2s ease-in-out infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .hero-bar { animation: none; } }

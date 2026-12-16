@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# audio recordings: keep voices off GitHub
+*.mp3
+*.wav
+*.m4a
+*.webm
+*.ogg
+
+# local tooling
+.claude/
+.vscode/
+.idea/
+.DS_Store
+
+# secrets (web/.gitignore also covers these)
+.env
+.env.*
+!.env.example
