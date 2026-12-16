@@ -73,10 +73,21 @@ export function Highlighter({
       annotation = currentAnnotation
       currentAnnotation.show()
 
-      resizeObserver = new ResizeObserver(() => {
+      // Local change: redraw only when the marked text itself moved or resized, and redraw
+      // without animation. Otherwise any layout change elsewhere (e.g. an animating card growing
+      // the page) erased the mark and replayed the drawing from the start.
+      const rectsOf = () =>
+        Array.from(element.getClientRects(), (r) => `${Math.round(r.left)},${Math.round(r.top + window.scrollY)},${Math.round(r.width)},${Math.round(r.height)}`).join("|")
+      let lastRects = rectsOf()
+      const redraw = () => {
+        const now = rectsOf()
+        if (now === lastRects) return
+        lastRects = now
+        currentAnnotation.animate = false
         currentAnnotation.hide()
         currentAnnotation.show()
-      })
+      }
+      resizeObserver = new ResizeObserver(redraw)
 
       resizeObserver.observe(element)
       resizeObserver.observe(document.body)
@@ -84,10 +95,7 @@ export function Highlighter({
       // holds the text and redraw once web fonts finish loading (both move the line boxes).
       if (element.parentElement) resizeObserver.observe(element.parentElement)
       document.fonts?.ready.then(() => {
-        if (annotation === currentAnnotation) {
-          currentAnnotation.hide()
-          currentAnnotation.show()
-        }
+        if (annotation === currentAnnotation) redraw()
       })
     }
 

@@ -74,34 +74,43 @@ export function HeroLiveCard() {
         </div>
       </div>
 
-      {/* transcript */}
-      <p className="min-h-[4.5rem] font-display text-lg leading-relaxed">
-        {shown.map((w, i) => (
-          <motion.span key={`${i}-${w}`} initial={{ opacity: 0, filter: "blur(4px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} transition={{ duration: 0.25 }}>
-            {w}{" "}
-          </motion.span>
-        ))}
-        {listening && <span className="inline-block h-5 w-0.5 translate-y-1 animate-pulse bg-accent" />}
-      </p>
-
-      {/* fields */}
-      <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4">
-        <AnimatePresence>
-          {FACTS.filter((f) => n > f.at && n <= WORDS.length + 11).map((f) => (
-            <motion.div
-              key={f.label}
-              layout
-              initial={{ opacity: 0, x: -30, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.2 } }}
-              transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              className="flex items-center justify-between rounded-xl bg-paper px-3 py-2 text-sm"
-            >
-              <span className="text-muted">{f.label}</span>
-              <span className="font-semibold" dir={f.ltr ? "ltr" : undefined}>{f.value}</span>
-            </motion.div>
+      {/* transcript: the full sentence sits invisibly underneath to reserve its height, so the
+          card never grows while words appear (growing would shift the page on mobile). */}
+      <div className="grid font-display text-lg leading-relaxed">
+        <p aria-hidden className="invisible col-start-1 row-start-1">{WORDS.join(" ")}</p>
+        <p className="col-start-1 row-start-1">
+          {shown.map((w, i) => (
+            <motion.span key={`${i}-${w}`} initial={{ opacity: 0, filter: "blur(4px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} transition={{ duration: 0.25 }}>
+              {w}{" "}
+            </motion.span>
           ))}
-        </AnimatePresence>
+          {listening && <span className="inline-block h-5 w-0.5 translate-y-1 animate-pulse bg-accent" />}
+        </p>
+      </div>
+
+      {/* fields: one fixed slot per fact; only the content inside fades in and out */}
+      <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4">
+        {FACTS.map((f) => {
+          const on = n > f.at && n <= WORDS.length + 11;
+          return (
+            <div key={f.label} className="relative h-9">
+              <AnimatePresence>
+                {on && (
+                  <motion.div
+                    initial={{ opacity: 0, x: -30, scale: 0.95 }}
+                    animate={{ opacity: 1, x: 0, scale: 1 }}
+                    exit={{ opacity: 0, transition: { duration: 0.2 } }}
+                    transition={{ type: "spring", stiffness: 320, damping: 26 }}
+                    className="absolute inset-0 flex items-center justify-between rounded-xl bg-paper px-3 text-sm"
+                  >
+                    <span className="text-muted">{f.label}</span>
+                    <span className="font-semibold" dir={f.ltr ? "ltr" : undefined}>{f.value}</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
       </div>
     </motion.div>
   );
