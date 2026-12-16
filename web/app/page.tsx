@@ -40,7 +40,9 @@ export default function Home() {
       </header>
 
       {/* Hero */}
-      <section id="top" className="relative flex min-h-svh flex-col justify-center overflow-hidden px-5 pb-16 pt-28 md:px-12">
+      {/* Mobile: content-sized, top-aligned, no viewport units, so the browser bar hiding/showing while
+          scrolling never resizes or re-centres it. Large screens: full-height and centred. */}
+      <section id="top" className="relative flex flex-col justify-start overflow-hidden px-5 pb-16 pt-28 md:px-12 lg:min-h-svh lg:justify-center">
         {/* <HeroWave /> */}
         <div aria-hidden className="pointer-events-none absolute -inset-e-32 top-24 size-[32rem] rounded-full bg-accent/15 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-40 -inset-s-40 size-[28rem] rounded-full bg-[#ffc4ad]/40 blur-3xl" />
